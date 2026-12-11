@@ -29,7 +29,7 @@ A single‑page AWS Cloud Practitioner study hub with practice exams, study modu
 
 ## Production deployments
 
-GitHub Actions deploys after a pull request merges into `main`. The workflow takes the current `index.html` from `main`, uploads it to S3, refreshes `/` and `/index.html` in CloudFront, and verifies the live page against the file it uploaded.
+GitHub Actions deploys on updates to `main`, including pull request merges and direct pushes. The workflow takes the current `index.html` from `main`, uploads it to S3, refreshes `/` and `/index.html` in CloudFront, and verifies the live page against the file it uploaded.
 
 The GitHub environment `cloudfront-production` supplies `AWS_DEPLOY_ROLE_ARN`, `AWS_DEPLOY_REGION`, `AWS_SITE_BUCKET`, and `AWS_CLOUDFRONT_DISTRIBUTION_ID`. The AWS role uses GitHub OIDC for temporary credentials and has access to the site's `index.html` object and CloudFront invalidations.
 
