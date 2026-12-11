@@ -85,11 +85,11 @@ The app looks like a printed answer sheet that fills in as you study. It shares 
 **Key Characteristics:**
 - An ink bar across the top, never a sidebar.
 - Every page splits into a narrow margin and a wide work area, divided by one vertical rule.
-- A circle means right, a red square means wrong, a small dot means not seen.
+- A circle means right, a red square means wrong, an empty circle means not seen.
 
 ## Colors
 
-Paper and ink, with one red that always means something. Values above are the Paper theme. The Ink theme swaps the roles (background `#0b0b0b`, text `#f2f0eb`, red text `#ff7468`, bar `#242420`); both sets are CSS variables at the top of `index.html`.
+Paper and ink, with one red that always means something. Values above are the Paper theme at laptop size. The Ink theme swaps the roles (background `#0b0b0b`, text `#f2f0eb`, red text `#ff7468`, bar `#242420`); both sets are CSS variables at the top of `index.html`.
 
 ### Primary
 - **Signal Red** (#d62a28): wrong answers, flags and the current question.
@@ -118,7 +118,7 @@ Paper and ink, with one red that always means something. Values above are the Pa
 
 ## Layout
 
-Rows are a grid of `372px 1fr` with 40px padding, full width, separated by strong horizontal rules. The exam page splits in half: question left, answers right. At 1240px the margin narrows to 296px, at 900px everything stacks into one column, and at 640px the navigation moves to a bar at the bottom.
+Rows are a grid of `372px 1fr` with 40px padding, full width, separated by strong horizontal rules. The exam page splits in half: question left, answers right. At 1240px the margin narrows to 296px. At 900px everything stacks into one column and the menu moves to a bar at the bottom. From 1700px the type, marks and margin all go one size up, so large monitors are filled rather than left empty. Short landscape screens get a tighter start area.
 
 ## Elevation & Depth
 
@@ -137,10 +137,19 @@ Square corners and 1px rules. Circles appear only as marks, single-choice letter
 The current tab takes the page color so it joins the page below it.
 
 ### Start Blocks
-Two full-height blocks with a giant number. One click starts the exam.
+Two blocks with a giant number and the exam drawn as empty circles, one per question. One click starts the exam. While an exam is open the same two blocks show the time left and the circles already filled, with Return and Pause.
+
+### Results
+Current readiness is a large number beside 100 circles, ten to a row, with a red line under the seventh row for the 70% benchmark. It uses the last three exams; the five figures next to it (best score, overall accuracy, questions answered, exams taken, exams completed) use every saved exam. Figures sit in a ruled list, never in separate cards. Before the first exam everything reads zero and is never red.
+
+### Exam History
+One row per saved exam, newest first: name and time, its marks, the counts, the score and Review. An empty circle here is a question left blank. Five rows show until "Show all" is pressed.
 
 ### Question Sheet (signature)
-One row per topic, one 13px cell per question: right, then wrong, then not seen. Weakest topics come first. Topics with under 5 answers are not ranked.
+One row per topic, one cell per question (13px, 17px or 21px by screen size): right, then wrong, then not seen. Weakest topics come first. Topics with under 5 answers are not ranked.
+
+### Between Exams
+The last row of the overview: the module to read next (the weakest topic once there is one) and two flashcards that turn in place.
 
 ### Question Strip
 Numbered cells under the timer. Ink is answered, a red corner is flagged, a red bar is the current question. After the exam the same strip turns ink or red. On small screens it folds into "All questions".
@@ -155,7 +164,7 @@ One ruled sheet with no gaps. Turning a card wipes ink across it.
 
 ### Do:
 - **Do** start new pages from the margin-and-work split.
-- **Do** use circle, red square and dot with the same meaning everywhere.
+- **Do** use circle, red square and empty circle with the same meaning everywhere.
 - **Do** show only the learner's saved results.
 
 ### Don't:

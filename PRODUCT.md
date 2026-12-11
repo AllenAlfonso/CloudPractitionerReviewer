@@ -19,12 +19,12 @@ Practise exam questions under time, learn which topics are weak, then read or dr
 The notes and flashcards explain each AWS service by comparing it with something the author already knew (Windows Server tools, Outlook/Exchange, a microwave), next to a 591-question bank that runs entirely in the browser.
 
 ## Operating Context
-- Short exam: 20 questions, 30 minutes. Full exam: 65 questions, 90 minutes. Both can be paused; questions can be flagged and revisited.
-- After an exam, each question can be reviewed with the correct answer and filtered by correct or wrong.
+- Short exam: 20 questions, 30 minutes. Full exam: 65 questions, 90 minutes. Pause an exam to resume, finish, or discard the attempt.
+- Review shows the correct answers and saved flags, with filters for right, missed, and flagged questions.
 - Sessions are long and reading-heavy. The exam has a running timer.
 
 ## Capabilities and Constraints
-- 591 questions (156 with more than one correct answer, one of which has three; 3 of them lack the `multi` flag, so the app counts the answers), 73 flashcards in 14 categories, 13 study modules.
+- 591 questions (155 with more than one correct answer, one of which has three), 73 flashcards in 14 categories, and 13 study modules. The app uses the answer key to determine how many choices a question requires.
 - Questions are tagged to modules 1, 2, 5, 6, 7, 9, 10, 11 and 12. Modules 3, 4, 8 and 13 have no tagged questions.
 - Progress is stored in `localStorage` under `examHistory`, last 10 exams only. Existing saved history must keep working.
 - 70% is the practice benchmark used in the app. It is not an official AWS passing score.

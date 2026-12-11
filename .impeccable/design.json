@@ -94,7 +94,7 @@
       "refersTo": "",
       "description": "Right, wrong and not seen.",
       "html": "<span class=\"ds-marks\"><i class=\"r\"></i><i class=\"r\"></i><i class=\"w\"></i><i></i><i></i></span>",
-      "css": ".ds-marks{display:flex}.ds-marks i{display:grid;place-items:center;width:13px;height:15px}.ds-marks i::before{content:'';width:3px;height:3px;border-radius:50%;background:#8b8780}.ds-marks .r::before{width:10px;height:10px;background:#0b0b0b}.ds-marks .w::before{width:9px;height:9px;border-radius:0;background:#d62a28}"
+      "css": ".ds-marks{display:flex}.ds-marks i{display:grid;place-items:center;width:13px;height:15px}.ds-marks i::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid #8b8780;box-sizing:border-box}.ds-marks .r::before{width:10px;height:10px;border:0;background:#0b0b0b}.ds-marks .w::before{width:9px;height:9px;border:0;border-radius:0;background:#d62a28}"
     }
   ],
   "narrative": {
@@ -103,7 +103,7 @@
     "keyCharacteristics": [
       "An ink bar across the top, never a sidebar.",
       "Every page splits into a narrow margin and a wide work area, divided by one vertical rule.",
-      "A circle means right, a red square means wrong, a small dot means not seen."
+      "A circle means right, a red square means wrong, an empty circle means not seen."
     ],
     "rules": [
       {
@@ -114,7 +114,7 @@
     ],
     "dos": [
       "Do start new pages from the margin-and-work split.",
-      "Do use circle, red square and dot with the same meaning everywhere.",
+      "Do use circle, red square and empty circle with the same meaning everywhere.",
       "Do show only the learner's saved results."
     ],
     "donts": [
