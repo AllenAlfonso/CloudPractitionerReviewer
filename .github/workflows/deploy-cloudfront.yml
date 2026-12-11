@@ -1,15 +1,13 @@
 name: Deploy reviewer to CloudFront
 
 on:
-  pull_request_target:
+  push:
     branches: [main]
-    types: [closed]
 
 permissions: {}
 
 jobs:
   deploy:
-    if: github.event.pull_request.merged == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
