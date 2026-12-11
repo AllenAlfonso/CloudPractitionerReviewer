@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T09:53:23+00:00",
+  "title": "Design System: AWS Cloud Practitioner Reviewer",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f2f0eb"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0b0b0b"
+      },
+      "signal-red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#d62a28"
+      },
+      "block-red": {
+        "role": "primary",
+        "displayName": "Block Red",
+        "canonical": "#d01d21"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Exam sizes and the final score only."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Timer, counts, percentages and question numbers."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,0,0,1)",
+        "purpose": "State changes, 120ms."
+      },
+      {
+        "name": "card-turn",
+        "value": "320ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Ink wipe across a flashcard."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "medium",
+        "value": "1240px"
+      },
+      {
+        "name": "stacked",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Everything that is not the next step.",
+      "html": "<button class=\"ds-btn\">New exam</button>",
+      "css": ".ds-btn{height:46px;padding:0 20px;border:1px solid #8b8780;background:none;color:#0b0b0b;font:600 16px/1 'Space Grotesk',sans-serif;border-radius:0}.ds-btn:hover{background:#e8e5dd}.ds-btn:focus-visible{outline:2px solid #d62a28;outline-offset:2px}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The next step.",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Next question</button>",
+      "css": ".ds-btn{height:46px;padding:0 20px;border:1px solid #8b8780;background:none;color:#0b0b0b;font:600 16px/1 'Space Grotesk',sans-serif;border-radius:0}.ds-btn:hover{background:#e8e5dd}.ds-btn:focus-visible{outline:2px solid #d62a28;outline-offset:2px}.ds-btn-ink,.ds-btn-ink:hover{background:#0b0b0b;border-color:#0b0b0b;color:#f2f0eb}.ds-btn-ink:hover{background:#4a4843}"
+    },
+    {
+      "name": "Red Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "The one main action.",
+      "html": "<button class=\"ds-btn ds-btn-red\">Review missed</button>",
+      "css": ".ds-btn{height:46px;padding:0 20px;border:1px solid #8b8780;background:none;color:#0b0b0b;font:600 16px/1 'Space Grotesk',sans-serif;border-radius:0}.ds-btn:hover{background:#e8e5dd}.ds-btn:focus-visible{outline:2px solid #d62a28;outline-offset:2px}.ds-btn-red{background:#d01d21;border-color:#d01d21;color:#fff}.ds-btn-red:hover{background:#b3000d}"
+    },
+    {
+      "name": "Question marks",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Right, wrong and not seen.",
+      "html": "<span class=\"ds-marks\"><i class=\"r\"></i><i class=\"r\"></i><i class=\"w\"></i><i></i><i></i></span>",
+      "css": ".ds-marks{display:flex}.ds-marks i{display:grid;place-items:center;width:13px;height:15px}.ds-marks i::before{content:'';width:3px;height:3px;border-radius:50%;background:#8b8780}.ds-marks .r::before{width:10px;height:10px;background:#0b0b0b}.ds-marks .w::before{width:9px;height:9px;border-radius:0;background:#d62a28}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked Answer Sheet",
+    "overview": "The app looks like a printed answer sheet that fills in as you study. It shares a family look with KnowFindErs and the author's portfolio (paper, ink, one red, square corners, thin rules) but owns its layout, its logo and its marks.",
+    "keyCharacteristics": [
+      "An ink bar across the top, never a sidebar.",
+      "Every page splits into a narrow margin and a wide work area, divided by one vertical rule.",
+      "A circle means right, a red square means wrong, a small dot means not seen."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means Something Rule",
+        "body": "Red is a wrong answer, a score under 70%, a flag, the current question, keyboard focus, or the main action. It is never decoration.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do start new pages from the margin-and-work split.",
+      "Do use circle, red square and dot with the same meaning everywhere.",
+      "Do show only the learner's saved results."
+    ],
+    "donts": [
+      "Don't add a sidebar; that layout belongs to KnowFindErs and the portfolio.",
+      "Don't add rounded cards, shadows, gradients or a second accent color.",
+      "Don't use AWS logos or service icons as branding."
+    ]
+  }
+}
