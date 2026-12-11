@@ -14,6 +14,5 @@ jobs:
         uses: actions/checkout@v4
       - name: Sanity check HTML
         run: |
-          test -f AWS-FINAL-WORKING-COMPLETE_1.html
-          test -s AWS-FINAL-WORKING-COMPLETE_1.html
-          echo "HTML lines: $(wc -l < AWS-FINAL-WORKING-COMPLETE_1.html)"
+          test -s index.html
+          echo "HTML lines: $(wc -l < index.html)"

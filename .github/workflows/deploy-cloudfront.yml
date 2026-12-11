@@ -1,0 +1,83 @@
+name: Deploy reviewer to CloudFront
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  deploy:
+    if: github.event.pull_request.merged == true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: cloudfront-production
+      url: https://d2k4hd68y2u0n.cloudfront.net/
+    concurrency:
+      group: cloudfront-production
+      cancel-in-progress: false
+    env:
+      DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+      DEPLOY_REGION: ${{ vars.AWS_DEPLOY_REGION }}
+      SITE_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+      SITE_URL: https://d2k4hd68y2u0n.cloudfront.net/
+      AWS_PAGER: ""
+
+    steps:
+      # Always deploy the current main tip, even if an older merge run starts late.
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+
+      - name: Validate deployment inputs
+        shell: bash
+        run: |
+          test -s index.html
+          : "${DEPLOY_ROLE_ARN:?Set AWS_DEPLOY_ROLE_ARN in cloudfront-production}"
+          : "${DEPLOY_REGION:?Set AWS_DEPLOY_REGION in cloudfront-production}"
+          : "${SITE_BUCKET:?Set AWS_SITE_BUCKET in cloudfront-production}"
+          : "${DISTRIBUTION_ID:?Set AWS_CLOUDFRONT_DISTRIBUTION_ID in cloudfront-production}"
+
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.DEPLOY_REGION }}
+          role-session-name: reviewer-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload the reviewer
+        shell: bash
+        run: |
+          aws s3api put-object \
+            --bucket "$SITE_BUCKET" \
+            --key index.html \
+            --body index.html \
+            --content-type 'text/html; charset=utf-8' \
+            --cache-control 'no-cache' \
+            --query VersionId --output text
+
+      - name: Refresh the CloudFront cache
+        shell: bash
+        run: |
+          invalidation_id="$(aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths / /index.html \
+            --query Invalidation.Id --output text)"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$DISTRIBUTION_ID" --id "$invalidation_id"
+
+      - name: Verify the live reviewer
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --compressed --retry 3 \
+            --max-time 30 "$SITE_URL" --output "$RUNNER_TEMP/reviewer.html"
+          cmp index.html "$RUNNER_TEMP/reviewer.html"
+          printf 'Published commit `%s` to %s\n' "$(git rev-parse HEAD)" "$SITE_URL" >> "$GITHUB_STEP_SUMMARY"
