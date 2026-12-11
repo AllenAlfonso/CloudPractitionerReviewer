@@ -12,16 +12,18 @@ A single‑page AWS Cloud Practitioner study hub with practice exams, study modu
 
 
 ## Features
-- Practice exams (short and full) with timer, pause/resume, and results summary
-- Study guide with 13 modules and quick navigation
-- Flashcards for core AWS services and concepts
-- Performance dashboard with exam history and review
+- Practice exams (20 or 65 questions) with a timer, pause, flags and keyboard shortcuts
+- Question sheet that marks all 591 questions as right, wrong or not seen, weakest topics first
+- Review of every past exam, with a link to the notes for each question
+- Study guide with 13 modules
+- 73 flashcards for core AWS services
+- Light (Paper) and dark (Ink) themes
 - LocalStorage persistence for progress and history
 
 ## How To Use
 1. Open the [live AWS S3 deployment](http://awscloudpractitionerreviewer.s3-website-ap-southeast-2.amazonaws.com/) in your browser.
-2. Use the top navigation to switch between Dashboard, Study Guide, Practice Exam, and Flashcards.
-3. Your progress and history are saved locally in your browser.
+2. Pick the 20 or 65 question exam, or open the Study guide and Flashcards from the menu.
+3. Your last ten results are saved in your browser.
 
 
 ## Notes
