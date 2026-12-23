@@ -1,4 +1,4 @@
-# CloudPractitionerReviewer
+# AWS Cloud Practitioner Reviewer: Practice Exams, Study Guide and Flashcards
 
 ## Live Demo
 
@@ -6,7 +6,7 @@
 
 Github : https://allenalfonso.github.io/CloudPractitionerReviewer/
 
-A single‑page AWS Cloud Practitioner study hub with practice exams, study modules, and flashcards.
+CloudPractitionerReviewer is a browser-based AWS Cloud Practitioner study hub for reviewing core AWS services and preparing for the certification exam. Practice with questions, explore the study guide, and use flashcards while tracking progress in your browser.
 
 
 ## Features
